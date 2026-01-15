@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===== BACKGROUND ===== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      animation: bgMove 8s ease infinite alternate;
+    }
+
+    @keyframes bgMove {
+      from { filter: hue-rotate(0deg); }
+      to { filter: hue-rotate(25deg); }
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(18px);
+      padding: 40px;
+      width: 360px;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      color: #fff;
+    }
+
+    /* ===== TITLE ===== */
+    .title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .title span {
+      font-size: 32px;
+      margin-right: 8px;
+    }
+
+    /* ===== INPUT GROUP ===== */
+    .group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      font-size: 14px;
+      opacity: 0.9;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 0 2px #ffffff88;
+    }
+
+    /* ===== BUTTON ===== */
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 114, 255, 0.5);
+    }
+
+    /* ===== RESULT ===== */
+    .result-box {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .result-title {
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #00eaff;
+      text-shadow: 0 0 10px rgba(0,234,255,0.6);
+      min-height: 40px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="title">
+      <span>🌡️</span>Temperature Converter
+    </div>
+
+    <div class="group">
+      <label>Temperature</label>
+      <input type="number" id="tempInput" placeholder="Enter temperature">
+    </div>
+
+    <div class="group">
+      <label>Convert From</label>
+      <select id="fromUnit">
+        <option value="c">Celsius (°C)</option>
+        <option value="f">Fahrenheit (°F)</option>
+        <option value="k">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label>Convert To</label>
+      <select id="toUnit">
+        <option value="f">Fahrenheit (°F)</option>
+        <option value="c">Celsius (°C)</option>
+        <option value="k">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <div class="result-box">
+      <div class="result-title">Result</div>
+      <div class="result" id="result">—</div>
+    </div>
+
+    <div class="footer">
+      Made by Asef 💙
+    </div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      const temp = parseFloat(document.getElementById("tempInput").value);
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+      const resultBox = document.getElementById("result");
+
+      if (isNaN(temp)) {
+        resultBox.textContent = "Enter a value";
+        return;
+      }
+
+      let celsius;
+
+      // Convert input to Celsius
+      if (from === "c") celsius = temp;
+      else if (from === "f") celsius = (temp - 32) * 5/9;
+      else celsius = temp - 273.15;
+
+      let finalTemp;
+
+      // Convert Celsius to target
+      if (to === "c") finalTemp = celsius;
+      else if (to === "f") finalTemp = (celsius * 9/5) + 32;
+      else finalTemp = celsius + 273.15;
+
+      resultBox.textContent = finalTemp.toFixed(2) + 
+        (to === "c" ? " °C" : to === "f" ? " °F" : " K");
+    }
+  </script>
+
+</body>
+</html>
